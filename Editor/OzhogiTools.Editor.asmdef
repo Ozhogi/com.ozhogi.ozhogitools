@@ -1,0 +1,18 @@
+{
+    "name": "OzhogiTools.Editor",
+    "rootNamespace": "OzhogiTools.Editor",
+    "references": [
+        "OzhogiTools.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

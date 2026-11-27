@@ -437,5 +437,14 @@ namespace OzhogiTools.Editor
                 GUIUtility.systemCopyBuffer = fullPath;
             }
         }
+
+        [MenuItem("Tools/OzhogiTools/Copy Short Path (for agents) %#SPACE")]
+        static void CopyShortPath()
+        {
+            if (Selection.activeObject != null)
+            {
+                GUIUtility.systemCopyBuffer = AssetDatabase.GetAssetPath(Selection.activeObject);
+            }
+        }
     }
 }
