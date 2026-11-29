@@ -3,7 +3,7 @@ namespace OzhogiTools
 {
     public class CycleObjectsOnSpace : MonoBehaviour
     {
-        [Tooltip("Объекты, которые будут переключаться по кругу.")]
+        [Tooltip("Objects to cycle through.")]
         [SerializeField] private GameObject[] objects;
         private int currentIndex = -1;
         private void Start()
@@ -45,7 +45,7 @@ namespace OzhogiTools
         private static bool SpacePressedThisFrame()
         {
 #if ENABLE_INPUT_SYSTEM
-            // New Input System (пакет com.unity.inputsystem).
+            // New Input System (com.unity.inputsystem package).
             var keyboard = UnityEngine.InputSystem.Keyboard.current;
             return keyboard != null && keyboard.spaceKey.wasPressedThisFrame;
 #elif ENABLE_LEGACY_INPUT_MANAGER
@@ -71,8 +71,8 @@ namespace OzhogiTools
                 if (!warnedPlatform)
                 {
                     warnedPlatform = true;
-                    Debug.LogWarning("[OzhogiTools] CycleObjectsOnSpace: нет активной системы ввода, "
-                                   + "а WinAPI-фолбэк доступен только на Windows. Клавиша Space не будет читаться.");
+                    Debug.LogWarning("[OzhogiTools] CycleObjectsOnSpace: no active input system, "
+                                   + "and the WinAPI fallback is available only on Windows. The Space key will not be read.");
                 }
                 return false;
             }
