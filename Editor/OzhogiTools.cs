@@ -47,7 +47,11 @@ namespace OzhogiTools.Editor
 
             window.LoadWatchlist();
 
-            if (string.IsNullOrEmpty(window.targetFolderPath) && window.selectedFbx != null)
+            if (window.selectedPreset != null)
+            {
+                window.targetFolderPath = window.selectedPreset.GetExportPathOrDefault();
+            }
+            else if (string.IsNullOrEmpty(window.targetFolderPath) && window.selectedFbx != null)
             {
                 window.targetFolderPath = Path.GetDirectoryName(AssetDatabase.GetAssetPath(window.selectedFbx));
             }
@@ -148,6 +152,8 @@ namespace OzhogiTools.Editor
                 {
                     string presetPath = AssetDatabase.GetAssetPath(selectedPreset);
                     EditorPrefs.SetString(PresetPathKey, presetPath);
+                    targetFolderPath = selectedPreset.GetExportPathOrDefault();
+                    EditorPrefs.SetString(LastPathKey, targetFolderPath);
                 }
                 else
                 {
@@ -279,7 +285,7 @@ namespace OzhogiTools.Editor
 
         public static void ExportAnimationsFromFbx(string fbxPath, string targetFolder, bool fromPostprocessor = false)
         {
-            if (string.IsNullOrEmpty(fbxPath) || string.IsNullOrEmpty(targetFolder)) return;
+            if (string.IsNullOrEmpty(fbxPath)) return;
 
             string presetPath = EditorPrefs.GetString(PresetPathKey, "");
             AnimationPreset preset = null;
@@ -289,6 +295,13 @@ namespace OzhogiTools.Editor
             }
 
             if (preset == null) return;
+
+            if (string.IsNullOrWhiteSpace(targetFolder))
+            {
+                targetFolder = preset.GetExportPathOrDefault();
+            }
+
+            if (string.IsNullOrWhiteSpace(targetFolder)) return;
 
             var assets = AssetDatabase.LoadAllAssetsAtPath(fbxPath);
             var clips = new List<AnimationClip>();

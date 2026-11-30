@@ -6,5 +6,11 @@ namespace OzhogiTools.Editor
     public class AnimationPreset : ScriptableObject
     {
         public string[] rootBones = new string[] { "Hips" };
+        public string exportPath = "Assets";
+
+        public string GetExportPathOrDefault()
+        {
+            return string.IsNullOrWhiteSpace(exportPath) ? "Assets" : exportPath;
+        }
     }
 }
